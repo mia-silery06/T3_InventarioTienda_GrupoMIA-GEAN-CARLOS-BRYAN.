@@ -2,13 +2,11 @@
 
 class Program
 {
-    
     const int MAX = 100;
     static string[] codigos = new string[MAX];
     static string[] nombres = new string[MAX];
     static double[] precios = new double[MAX];
     static int[] stocks = new int[MAX];
-    
     
     static int contador = 0;
 
@@ -42,16 +40,16 @@ class Program
                     RegistrarProducto();
                     break;
                 case 2:
-                    MostrarProductos();
+                    MirrorProductos(); 
                     break;
                 case 3:
-                    Console.WriteLine("\n[Opción en desarrollo por Bryan]");
+                    BuscarProducto();
                     break;
                 case 4:
-                    Console.WriteLine("\n[Opción en desarrollo por Bryan]");
+                    ModificarProducto();
                     break;
                 case 5:
-                    Console.WriteLine("\n[Opción en desarrollo por Bryan]");
+                    InsertarProductoEnPosicion();
                     break;
                 case 6:
                     Console.WriteLine("\n[Opción en desarrollo por Gean]");
@@ -78,27 +76,23 @@ class Program
         }
     }
 
-  
-    // CÓDIGO DE CARLOS
-
+// codigo de carlos
     static void RegistrarProducto()
     {
         Console.Clear();
         Console.WriteLine("--- REGISTRAR NUEVO PRODUCTO ---");
 
-        // Validación de Capacidad Máxima
         if (contador >= MAX)
         {
-            Console.WriteLine("Error: El inventario está lleno. No se pueden agregar más productos.");
+            Console.WriteLine("Error: El inventario está lleno.");
             return;
         }
 
-        // Validación de Código No Vacío
         string codigoInput = "";
         while (codigoInput == "")
         {
             Console.Write("Ingrese el código del producto: ");
-            codigoInput = Console.ReadLine().Trim();
+            codigoInput = Console.ReadLine();
             if (codigoInput == "")
             {
                 Console.WriteLine("Error: El código no puede estar vacío.");
@@ -108,7 +102,6 @@ class Program
         Console.Write("Ingrese la descripción/nombre del producto: ");
         string nombreInput = Console.ReadLine();
 
-        // Validación de Precio No Negativo
         double precioInput = -1;
         while (precioInput < 0)
         {
@@ -120,7 +113,6 @@ class Program
             }
         }
 
-        // Validación de Cantidad/Stock No Negativo! :)
         int stockInput = -1;
         while (stockInput < 0)
         {
@@ -132,21 +124,16 @@ class Program
             }
         }
 
-        // Guardar los datos validados en los arreglos usando el contador como índice
         codigos[contador] = codigoInput;
         nombres[contador] = nombreInput;
         precios[contador] = precioInput;
         stocks[contador] = stockInput;
 
-        // Aumentar el contador de productos registrados
         contador++;
         Console.WriteLine("\n¡Producto registrado con éxito!");
     }
 
-    
-    // CÓDIGO DE CARLOS
-    
-    static void MostrarProductos()
+    static void MirrorProductos()
     {
         Console.Clear();
         Console.WriteLine("--- LISTADO DE PRODUCTOS EN INVENTARIO ---");
@@ -157,7 +144,6 @@ class Program
             return;
         }
 
-        // Recorrer los arreglos en paralelo usando el contador real
         for (int i = 0; i < contador; i++)
         {
             Console.WriteLine($"Producto [{i + 1}]");
@@ -167,5 +153,143 @@ class Program
             Console.WriteLine($"  Stock:  {stocks[i]} unidades");
             Console.WriteLine("----------------------------------------");
         }
+    }
+
+// CODIGO HECHO POR GEANCARLO
+    static void BuscarProducto()
+    {
+        Console.Clear();
+        Console.WriteLine("--- BUSCAR PRODUCTO POR CÓDIGO ---");
+        Console.Write("Ingrese el código a buscar: ");
+        string buscar = Console.ReadLine();
+
+        int indiceEncontrado = -1;
+        for (int i = 0; i < contador; i++)
+        {
+            // Comparación directa y simple como les enseñaron
+            if (codigos[i] == buscar)
+            {
+                indiceEncontrado = i;
+                break;
+            }
+        }
+
+        if (indiceEncontrado != -1)
+        {
+            Console.WriteLine("\n¡Producto Encontrado!");
+            Console.WriteLine($"  Nombre: {nombres[indiceEncontrado]}");
+            Console.WriteLine($"  Precio: S/. {precios[indiceEncontrado]}");
+            Console.WriteLine($"  Stock:  {stocks[indiceEncontrado]} unidades");
+        }
+        else
+        {
+            Console.WriteLine("\nError: El código ingresado no existe en el inventario.");
+        }
+    }
+
+    static void ModificarProducto()
+    {
+        Console.Clear();
+        Console.WriteLine("--- MODIFICAR DATOS DE UN PRODUCTO ---");
+        Console.Write("Ingrese el código del producto a modificar: ");
+        string buscar = Console.ReadLine();
+
+        int indiceEncontrado = -1;
+        for (int i = 0; i < contador; i++)
+        {
+            if (codigos[i] == buscar)
+            {
+                indiceEncontrado = i;
+                break;
+            }
+        }
+
+        if (indiceEncontrado != -1)
+        {
+            Console.WriteLine($"\nProducto actual: {nombres[indiceEncontrado]}");
+            
+            Console.Write("Ingrese el nuevo nombre/descripción: ");
+            nombres[indiceEncontrado] = Console.ReadLine();
+
+            double nuevoPrecio = -1;
+            while (nuevoPrecio < 0)
+            {
+                Console.Write("Ingrese el nuevo precio: ");
+                nuevoPrecio = double.Parse(Console.ReadLine());
+                if (nuevoPrecio < 0) Console.WriteLine("Error: El precio no puede ser negativo.");
+            }
+            precios[indiceEncontrado] = nuevoPrecio;
+
+            int nuevoStock = -1;
+            while (nuevoStock < 0)
+            {
+                Console.Write("Ingrese el nuevo stock: ");
+                nuevoStock = int.Parse(Console.ReadLine());
+                if (nuevoStock < 0) Console.WriteLine("Error: El stock no puede ser negativo.");
+            }
+            stocks[indiceEncontrado] = nuevoStock;
+
+            Console.WriteLine("\n¡Datos actualizados correctamente!");
+        }
+        else
+        {
+            Console.WriteLine("\nError: El código ingresado no existe.");
+        }
+    }
+
+    static void InsertarProductoEnPosicion()
+    {
+        Console.Clear();
+        Console.WriteLine("--- INSERTAR PRODUCTO EN POSICIÓN ESPECÍFICA ---");
+
+        if (contador >= MAX)
+        {
+            Console.WriteLine("Error: Inventario lleno.");
+            return;
+        }
+
+        Console.Write($"Ingrese la posición donde desea insertar (1 a {contador + 1}): ");
+        int posicion = int.Parse(Console.ReadLine()) - 1; 
+
+        if (posicion < 0 || posicion > contador)
+        {
+            Console.WriteLine("Error: Posición fuera de rango válido.");
+            return;
+        }
+
+        Console.Write("Ingrese el código del nuevo producto: ");
+        string nuevoCod = Console.ReadLine();
+        Console.Write("Ingrese el nombre/descripción: ");
+        string nuevoNom = Console.ReadLine();
+        
+        double nuevoPre = -1;
+        while (nuevoPre < 0)
+        {
+            Console.Write("Ingrese el precio: ");
+            nuevoPre = double.Parse(Console.ReadLine());
+        }
+
+        int nuevoSto = -1;
+        while (nuevoSto < 0)
+        {
+            Console.Write("Ingrese el stock: ");
+            nuevoSto = int.Parse(Console.ReadLine());
+        }
+
+        for (int i = contador; i > posicion; i--)
+        {
+            codigos[i] = codigos[i - 1];
+            nombres[i] = nombres[i - 1];
+            precios[i] = precios[i - 1];
+            stocks[i] = stocks[i - 1];
+        }
+
+        codigos[posicion] = nuevoCod;
+        nombres[posicion] = nuevoNom;
+        precios[posicion] = nuevoPre;
+        stocks[posicion] = nuevoSto;
+
+        contador++; 
+        Console.WriteLine("\n¡Producto insertado con éxito!");
     }
 }
