@@ -2,13 +2,23 @@
 
 class Program
 {
+    // DEFINIMOS LA CAPACIDAD MÁXIMA Y LOS ARREGLOS EN PARALELO
+    const int MAX = 100;
+    static string[] codigos = new string[MAX];
+    static string[] nombres = new string[MAX];
+    static double[] precios = new double[MAX];
+    static int[] stocks = new int[MAX];
+    
+    
+    static int contador = 0;
+
     static void Main(string[] args)
     {
         int opcion = 0;
 
         while (opcion != 9)
         {
-            Console.Clear();
+            
             Console.WriteLine("========================================");
             Console.WriteLine("   SISTEMA DE INVENTARIO - TIENDA");
             Console.WriteLine("========================================");
@@ -24,22 +34,21 @@ class Program
             Console.WriteLine("========================================");
             Console.Write("Seleccione una opción (1-9): ");
             
-            
             opcion = int.Parse(Console.ReadLine()!);
             
             switch (opcion)
             {
                 case 9:
-                    Console.WriteLine("\nSaliendo del sistema... ¡Gracias!");
+                    Console.WriteLine("Saliendo del sistema... ¡Gracias!");
                     break;
                 default:
-                    Console.WriteLine("\nOpción en desarrollo.");
+                    Console.WriteLine("Opción en desarrollo.");
                     break;
             }
 
             if (opcion != 9)
             {
-                Console.WriteLine("\nPresione cualquier tecla para continuar");
+                Console.WriteLine("Presione cualquier tecla para continuar");
                 Console.ReadKey();
             }
         }
