@@ -1,5 +1,6 @@
 ﻿using System;
 
+
 class Program
 {
     const int MAX = 100;
@@ -16,8 +17,7 @@ class Program
 
         while (opcion != 9)
         {
-            Console.Clear();
-            Console.WriteLine("========================================");
+
             Console.WriteLine("   SISTEMA DE INVENTARIO - TIENDA");
             Console.WriteLine("========================================");
             Console.WriteLine("1. Registrar elementos.");
@@ -40,7 +40,7 @@ class Program
                     RegistrarProducto();
                     break;
                 case 2:
-                    MirrorProductos(); 
+                    MostrarProductos();
                     break;
                 case 3:
                     BuscarProducto();
@@ -52,13 +52,13 @@ class Program
                     InsertarProductoEnPosicion();
                     break;
                 case 6:
-                    Console.WriteLine("\n[Opción en desarrollo por Gean]");
+                    EliminarProducto();
                     break;
                 case 7:
-                    Console.WriteLine("\n[Opción en desarrollo por Gean]");
+                    OrdenarPorBurbuja();
                     break;
                 case 8:
-                    Console.WriteLine("\n[Opción en desarrollo por Gean]");
+                    MostrarResumenEstadistico();
                     break;
                 case 9:
                     Console.WriteLine("\nSaliendo del sistema... ¡Gracias!");
@@ -76,7 +76,7 @@ class Program
         }
     }
 
-// codigo de carlos
+//CODIGO HECHO POR CARLOS
     static void RegistrarProducto()
     {
         Console.Clear();
@@ -95,9 +95,9 @@ class Program
             codigoInput = Console.ReadLine();
             if (codigoInput == "")
             {
-                Console.WriteLine("Error: El código no puede estar vacío.");
+                 Console.WriteLine("Error: El código no puede estar vacío.");
             }
-        }
+        }    
 
         Console.Write("Ingrese la descripción/nombre del producto: ");
         string nombreInput = Console.ReadLine();
@@ -107,10 +107,6 @@ class Program
         {
             Console.Write("Ingrese el precio del producto: ");
             precioInput = double.Parse(Console.ReadLine());
-            if (precioInput < 0)
-            {
-                Console.WriteLine("Error: El precio no puede ser negativo.");
-            }
         }
 
         int stockInput = -1;
@@ -118,10 +114,6 @@ class Program
         {
             Console.Write("Ingrese el stock inicial: ");
             stockInput = int.Parse(Console.ReadLine());
-            if (stockInput < 0)
-            {
-                Console.WriteLine("Error: El stock no puede ser negativo.");
-            }
         }
 
         codigos[contador] = codigoInput;
@@ -133,7 +125,7 @@ class Program
         Console.WriteLine("\n¡Producto registrado con éxito!");
     }
 
-    static void MirrorProductos()
+    static void MostrarProductos()
     {
         Console.Clear();
         Console.WriteLine("--- LISTADO DE PRODUCTOS EN INVENTARIO ---");
@@ -154,8 +146,7 @@ class Program
             Console.WriteLine("----------------------------------------");
         }
     }
-
-// CODIGO HECHO POR GEANCARLO
+//CODIGO DE GEAN
     static void BuscarProducto()
     {
         Console.Clear();
@@ -166,7 +157,6 @@ class Program
         int indiceEncontrado = -1;
         for (int i = 0; i < contador; i++)
         {
-            // Comparación directa y simple como les enseñaron
             if (codigos[i] == buscar)
             {
                 indiceEncontrado = i;
@@ -183,7 +173,7 @@ class Program
         }
         else
         {
-            Console.WriteLine("\nError: El código ingresado no existe en el inventario.");
+            Console.WriteLine("\nError: El código ingresado no existe.");
         }
     }
 
@@ -192,12 +182,12 @@ class Program
         Console.Clear();
         Console.WriteLine("--- MODIFICAR DATOS DE UN PRODUCTO ---");
         Console.Write("Ingrese el código del producto a modificar: ");
-        string buscar = Console.ReadLine();
+        string buscar = Console.ReadLine().Trim();
 
         int indiceEncontrado = -1;
         for (int i = 0; i < contador; i++)
         {
-            if (codigos[i] == buscar)
+            if (codigos[i]== buscar)
             {
                 indiceEncontrado = i;
                 break;
@@ -207,8 +197,7 @@ class Program
         if (indiceEncontrado != -1)
         {
             Console.WriteLine($"\nProducto actual: {nombres[indiceEncontrado]}");
-            
-            Console.Write("Ingrese el nuevo nombre/descripción: ");
+            Console.Write("Ingrese el nuevo nombre: ");
             nombres[indiceEncontrado] = Console.ReadLine();
 
             double nuevoPrecio = -1;
@@ -216,7 +205,6 @@ class Program
             {
                 Console.Write("Ingrese el nuevo precio: ");
                 nuevoPrecio = double.Parse(Console.ReadLine());
-                if (nuevoPrecio < 0) Console.WriteLine("Error: El precio no puede ser negativo.");
             }
             precios[indiceEncontrado] = nuevoPrecio;
 
@@ -225,7 +213,6 @@ class Program
             {
                 Console.Write("Ingrese el nuevo stock: ");
                 nuevoStock = int.Parse(Console.ReadLine());
-                if (nuevoStock < 0) Console.WriteLine("Error: El stock no puede ser negativo.");
             }
             stocks[indiceEncontrado] = nuevoStock;
 
@@ -240,7 +227,7 @@ class Program
     static void InsertarProductoEnPosicion()
     {
         Console.Clear();
-        Console.WriteLine("--- INSERTAR PRODUCTO EN POSICIÓN ESPECÍFICA ---");
+        Console.WriteLine("--- INSERTAR PRODUCTO EN POSICIÓN ---");
 
         if (contador >= MAX)
         {
@@ -248,33 +235,23 @@ class Program
             return;
         }
 
-        Console.Write($"Ingrese la posición donde desea insertar (1 a {contador + 1}): ");
-        int posicion = int.Parse(Console.ReadLine()) - 1; 
+        Console.Write($"Ingrese la posición (1 a {contador + 1}): ");
+        int posicion = int.Parse(Console.ReadLine()) - 1;
 
         if (posicion < 0 || posicion > contador)
         {
-            Console.WriteLine("Error: Posición fuera de rango válido.");
+            Console.WriteLine("Error: Posición fuera de rango.");
             return;
         }
 
-        Console.Write("Ingrese el código del nuevo producto: ");
-        string nuevoCod = Console.ReadLine();
-        Console.Write("Ingrese el nombre/descripción: ");
+        Console.Write("Ingrese el código: ");
+        string nuevoCod = Console.ReadLine().Trim();
+        Console.Write("Ingrese el nombre: ");
         string nuevoNom = Console.ReadLine();
-        
-        double nuevoPre = -1;
-        while (nuevoPre < 0)
-        {
-            Console.Write("Ingrese el precio: ");
-            nuevoPre = double.Parse(Console.ReadLine());
-        }
-
-        int nuevoSto = -1;
-        while (nuevoSto < 0)
-        {
-            Console.Write("Ingrese el stock: ");
-            nuevoSto = int.Parse(Console.ReadLine());
-        }
+        Console.Write("Ingrese el precio: ");
+        double nuevoPre = double.Parse(Console.ReadLine());
+        Console.Write("Ingrese el stock: ");
+        int nuevoSto = int.Parse(Console.ReadLine());
 
         for (int i = contador; i > posicion; i--)
         {
@@ -289,7 +266,153 @@ class Program
         precios[posicion] = nuevoPre;
         stocks[posicion] = nuevoSto;
 
-        contador++; 
+        contador++;
         Console.WriteLine("\n¡Producto insertado con éxito!");
     }
+
+//codigo bryan
+    static void EliminarProducto()
+    {
+        Console.Clear();
+        Console.WriteLine("--- ELIMINAR UN PRODUCTO ---");
+
+        if (contador == 0)
+        {
+            Console.WriteLine("No hay productos para eliminar.");
+            return;
+        }
+
+        Console.Write("Ingrese el código del producto a eliminar: ");
+        string buscar = Console.ReadLine().Trim();
+
+        int indiceEncontrado = -1;
+        for (int i = 0; i < contador; i++)
+        {
+            if (codigos[i] == buscar)
+            {
+                indiceEncontrado = i;
+                break;
+            }
+        }
+
+        if (indiceEncontrado != -1)
+        {
+            // Algoritmo de desplazamiento hacia la izquierda para borrar el elemento
+            for (int i = indiceEncontrado; i < contador - 1; i++)
+            {
+                codigos[i] = codigos[i + 1];
+                nombres[i] = nombres[i + 1];
+                precios[i] = precios[i + 1];
+                stocks[i] = stocks[i + 1];
+            }
+
+            // Limpiamos la última posición que ahora queda libre
+            codigos[contador - 1] = null;
+            nombres[contador - 1] = null;
+            precios[contador - 1] = 0;
+            stocks[contador - 1] = 0;
+
+            contador--; // Restamos 1 al total de productos reales
+            Console.WriteLine("\n¡Producto eliminado exitosamente del inventario!");
+        }
+        else
+        {
+            Console.WriteLine("\nError: El código ingresado no existe.");
+        }
+    }
+
+//codigo bryan
+    static void OrdenarPorBurbuja()
+    {
+    
+        Console.WriteLine("--- ORDENAR ELEMENTOS POR MÉTODO BURBUJA ---");
+
+        if (contador < 2)
+        {
+            Console.WriteLine("No hay suficientes productos para ordenar.");
+            return;
+        }
+
+        
+        for (int i = 0; i < contador - 1; i++)
+        {
+            for (int j = 0; j < contador - 1 - i; j++)
+            {
+                
+                if (nombres[j].CompareTo(nombres[j + 1]) > 0)
+                {
+                   
+                    string tempCod = codigos[j];
+                    codigos[j] = codigos[j + 1];
+                    codigos[j + 1] = tempCod;
+
+                   
+                    string tempNom = nombres[j];
+                    nombres[j] = nombres[j + 1];
+                    nombres[j + 1] = tempNom;
+
+                    
+                    double tempPre = precios[j];
+                    precios[j] = precios[j + 1];
+                    precios[j + 1] = tempPre;
+
+                    
+                    int tempSto = stocks[j];
+                    stocks[j] = stocks[j + 1];
+                    stocks[j + 1] = tempSto;
+                }
+            }
+        }
+
+        Console.WriteLine("\n¡Productos ordenados alfabéticamente por nombre con éxito!");
+        Console.WriteLine("Use la Opción 2 del menú para ver el nuevo orden.");
+    }
+
+ //codigo bryan
+    static void ShowResumenEstadistico() 
+    {
+        MostrarResumenEstadistico();
+    }
+
+    static void MostrarResumenEstadistico()
+    {
+        Console.Clear();
+        Console.WriteLine("--- RESUMEN DEL CONJUNTO DE DATOS ---");
+
+        if (contador == 0)
+        {
+            Console.WriteLine("No hay datos suficientes para generar un resumen.");
+            return;
+        }
+
+        double sumaPrecios = 0;
+        int sumaStock = 0;
+        double precioMaximo = precios[0];
+        string productoMasCaro = nombres[0];
+
+        
+        for (int i = 0; i < contador; i++)
+        {
+            sumaPrecios += precios[i];
+            sumaStock += stocks[i];
+
+            if (precios[i] > precioMaximo)
+            {
+                precioMaximo = precios[i];
+                productoMasCaro = nombres[i];
+            }
+        }
+
+        double promedioPrecios = sumaPrecios / contador;
+
+        Console.WriteLine($"Total de tipos de productos registrados: {contador}");
+        Console.WriteLine($"Total de unidades en stock general:     {sumaStock} unidades");
+        Console.WriteLine($"Precio promedio de los productos:        S/. {promedioPrecios:F2}");
+        Console.WriteLine($"Producto más costoso del inventario:    {productoMasCaro} (S/. {precioMaximo:F2})");
+    }
 }
+//Declaramos que el presente trabajo fue desarrollado por los integrantes del
+//equipo coformado por mia, bryan, gean y carlos, sin generación de código, informe o solución mediante
+//herramientas de inteligencia artificial generativa. El historial de GitHub
+//refleja nuestro proceso de trabajo y participación.
+//profesor dany tambien he agregado algunos comentarios a la programación para que sea más ordenado y profesional atte: mia :))
